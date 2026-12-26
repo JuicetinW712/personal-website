@@ -97,7 +97,6 @@ main:focus {
 h1,
 h2,
 h3,
-.job h4,
 .lead,
 button {
   font-family: var(--tile);
@@ -454,17 +453,6 @@ button[hidden] {
   background: repeating-linear-gradient(var(--sun) 0 12px, transparent 0 24px);
 }
 
-.earlier {
-  margin: 4rem 0 1.75rem;
-  color: #fff;
-  font-size: 1.25rem;
-}
-
-.job h4 {
-  margin: 0 0 0.6rem;
-  line-height: 1.5;
-}
-
 .logo {
   position: relative;
   align-self: start;
@@ -583,12 +571,6 @@ button[hidden] {
   gap: 2.75rem var(--gap);
 }
 
-.side {
-  display: flex;
-  flex-direction: column;
-  gap: 2.75rem;
-}
-
 .group {
   padding: 0;
   box-shadow:
@@ -599,12 +581,6 @@ button[hidden] {
     calc(var(--px) * 3) calc(var(--px) * 3) rgb(20 18 60 / 0.28);
 }
 
-/* Languages and Cloud take up the slack so both sides end level */
-.languages,
-.cloud {
-  flex: 1;
-}
-
 .group h3 {
   margin: 0;
   font: 700 1.5rem/1.25 "Cabin", "Gill Sans", "Gill Sans MT", sans-serif;
@@ -613,9 +589,9 @@ button[hidden] {
   color: #fff;
 }
 
-.languages { --tab: #2766ad; }
+.backend { --tab: #2766ad; }
 .tools { --tab: var(--ink); }
-.frameworks { --tab: var(--berry); }
+.frontend { --tab: var(--berry); }
 .cloud { --tab: var(--grape); }
 
 .skills {
@@ -793,19 +769,9 @@ footer .wrap {
   font-size: 1.25rem;
 }
 
-/* One column, back in reading order */
 @media (max-width: 62rem) {
   .skill-grid {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .side {
-    display: contents;
-  }
-
-  .tools {
-    order: 1;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -828,7 +794,6 @@ footer .wrap {
   }
 
   h3,
-  .job h4,
   .entry h3 {
     font-size: 1rem;
   }
