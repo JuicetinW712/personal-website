@@ -16,6 +16,11 @@
   four-shade green screen, then it switches to Game Boy Color and gives every
   section its own palette.
 */
+/* Sets the scale of the whole page, since nearly every size below is in rem. */
+html {
+  font-size: 87.5%;
+}
+
 :root {
   --lcd-0: #dbe3a4;
   --lcd-1: #b5c063;
@@ -36,7 +41,7 @@
   --grape: #5f3a9e;
   --berry: #c4195a;
 
-  --px: 4px; /* one screen pixel */
+  --px: 3px; /* one screen pixel */
   --tile: "Press Start 2P", monospace;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --gap: clamp(1.5rem, 4vw, 3.5rem);
@@ -101,7 +106,7 @@ button {
 
 h2 {
   margin-bottom: 2.75rem;
-  font-size: clamp(1.125rem, 6vw, 3rem);
+  font-size: clamp(1.125rem, 6vw, 2.5rem);
   line-height: 1.2;
 }
 
@@ -118,7 +123,7 @@ h4 {
 
 .wrap {
   width: 100%;
-  max-width: 80rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -176,10 +181,10 @@ main > section::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 32px;
+  height: 24px;
   background:
-    conic-gradient(var(--above) 25%, transparent 0 50%, var(--above) 0 75%, transparent 0) 0 0 / 16px 16px repeat-x,
-    conic-gradient(var(--above) 25%, transparent 0) 0 16px / 16px 16px repeat-x;
+    conic-gradient(var(--above) 25%, transparent 0 50%, var(--above) 0 75%, transparent 0) 0 0 / 12px 12px repeat-x,
+    conic-gradient(var(--above) 25%, transparent 0) 0 12px / 12px 12px repeat-x;
 }
 
 .intro { --band: var(--sky); --above: var(--lcd-1); }
@@ -230,7 +235,7 @@ main > section::before {
 /* Sized so the controls stay above the fold on short, wide windows. */
 .screen {
   display: block;
-  width: min(100%, max(30rem, (100svh - 13rem) * 2));
+  width: min(100%, max(30rem, (100svh - 19rem) * 2));
   aspect-ratio: 2;
   margin-inline: auto;
   cursor: ew-resize;
@@ -308,7 +313,7 @@ button[hidden] {
 
 .intro .wrap {
   display: grid;
-  grid-template-columns: 20rem minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: var(--gap);
   align-items: center;
 }
@@ -426,7 +431,7 @@ button[hidden] {
 }
 
 .timeline {
-  --logo: 7rem;
+  --logo: 5.5rem;
   display: grid;
   gap: 2.5rem;
 }
@@ -561,7 +566,7 @@ button[hidden] {
 /* Skills: a bag screen, with cartridges sorted into pockets */
 
 #skills {
-  background: conic-gradient(#d6d3e2 25%, var(--band) 0 50%, #d6d3e2 0 75%, var(--band) 0) 50% 0 / 128px 128px;
+  background: conic-gradient(#d6d3e2 25%, var(--band) 0 50%, #d6d3e2 0 75%, var(--band) 0) 50% 0 / 96px 96px;
 }
 
 .bag {
@@ -701,26 +706,26 @@ button[hidden] {
   image-rendering: pixelated;
 }
 
-.sky .far { background: url("public/clouds_far.png") 0 2.5rem / 900px repeat-x; opacity: 0.75; }
-.sky .near { background: url("public/clouds_near.png") 5rem 100% / 1200px repeat-x; }
+.sky .far { background: url("public/clouds_far.png") 0 2.5rem / 675px repeat-x; opacity: 0.75; }
+.sky .near { background: url("public/clouds_near.png") 5rem 100% / 900px repeat-x; }
 
-main > #experience { padding-bottom: calc(var(--section) + 17rem); }
-.city i { inset: auto 0 0; height: 288px; background: 50% 100% / 1280px repeat-x; }
-.city .far { background-image: url("public/city_far.png"); bottom: 56px; }
-.city .bridge { background-image: url("public/city_bridge.png"); bottom: 28px; }
+main > #experience { padding-bottom: calc(var(--section) + 200px); }
+.city i { inset: auto 0 0; height: 216px; background: 50% 100% / 960px repeat-x; }
+.city .far { background-image: url("public/city_far.png"); bottom: 42px; }
+.city .bridge { background-image: url("public/city_bridge.png"); bottom: 21px; }
 .city .near { background-image: url("public/city_near.png"); bottom: -1px; }
 
-.space .stars { background: url("public/stars.png") 0 0 / 480px; }
+.space .stars { background: url("public/stars.png") 0 0 / 320px; }
 .space .moon {
-  inset: 4.5rem max(var(--gutter), 50vw - 36rem) auto auto;
-  width: 120px;
-  height: 120px;
+  inset: 4.5rem max(var(--gutter), 50vw - 32rem) auto auto;
+  width: 80px;
+  height: 80px;
   background: url("public/moon.png") 0 0 / 100%;
 }
 
-main > #education { padding-bottom: 10rem; }
+main > #education { padding-bottom: 125px; }
 main > #certifications { padding-top: 1.5rem; }
-.hills .near { inset: auto 0 -1px; height: 160px; background: url("public/hills.png") 50% 100% / 1280px repeat-x; }
+.hills .near { inset: auto 0 -1px; height: 120px; background: url("public/hills.png") 50% 100% / 960px repeat-x; }
 
 /* The city and hills already run into the next band, so no dither there. */
 #projects::before,
@@ -837,7 +842,7 @@ footer .wrap {
 
 @media (max-width: 44rem) {
   :root {
-    --px: 3px;
+    font-size: 93.75%;
   }
 
   .intro .wrap,
@@ -895,11 +900,6 @@ footer .wrap {
 
   .cartridge {
     width: 3.25rem;
-  }
-
-  .space .moon {
-    width: 80px;
-    height: 80px;
   }
 
   .gpa {
