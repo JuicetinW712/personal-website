@@ -313,7 +313,7 @@ button[hidden] {
 
 .intro .wrap {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: calc(240px + 2 * var(--px)) minmax(0, 1fr);
   gap: var(--gap);
   align-items: center;
 }
@@ -431,7 +431,7 @@ button[hidden] {
 }
 
 .timeline {
-  --logo: 5.5rem;
+  --logo: calc(72px + 2 * var(--px));
   display: grid;
   gap: 2.5rem;
 }
@@ -706,7 +706,7 @@ button[hidden] {
   image-rendering: pixelated;
 }
 
-.sky .far { background: url("public/clouds_far.png") 0 2.5rem / 675px repeat-x; opacity: 0.75; }
+.sky .far { background: url("public/clouds_far.png") 0 2.5rem / 600px repeat-x; opacity: 0.75; }
 .sky .near { background: url("public/clouds_near.png") 5rem 100% / 900px repeat-x; }
 
 main > #experience { padding-bottom: calc(var(--section) + 200px); }
@@ -851,7 +851,7 @@ footer .wrap {
   }
 
   .portrait {
-    max-width: 16rem;
+    max-width: 240px;
   }
 
   .intro .window {
@@ -865,7 +865,7 @@ footer .wrap {
 
   /* The path runs down through the windows, logo above each one. */
   .timeline {
-    --logo: 5rem;
+    --logo: 72px;
   }
 
   .job {
