@@ -14,7 +14,7 @@
 /*
   The page plays through the handhelds in order: the hero is the original
   four-shade green screen, then it switches to Game Boy Color and gives every
-  section its own palette, ending at night with the projects.
+  section its own palette.
 */
 :root {
   --lcd-0: #dbe3a4;
@@ -171,11 +171,11 @@ main > section::before {
 }
 
 .intro { --band: var(--sky); --above: var(--lcd-1); }
-#education { --band: var(--sun); --above: var(--sky); }
+#experience { --band: var(--dusk); --above: var(--sky); }
+#projects { --band: var(--night); --above: var(--dusk); }
+#education { --band: var(--sun); --above: var(--night); }
 #certifications { --band: var(--coral); --above: var(--sun); }
 #skills { --band: var(--shell); --above: var(--coral); }
-#experience { --band: var(--dusk); --above: var(--shell); }
-#projects { --band: var(--night); --above: var(--dusk); }
 
 /* Hero */
 
