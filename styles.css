@@ -13,8 +13,8 @@
 
 /*
   The page plays through the handhelds in order: the hero is the original
-  four-shade green screen, then it switches to Game Boy Color, and the sky
-  runs from day to night on the way down to the projects.
+  four-shade green screen, then it switches to Game Boy Color and gives every
+  section its own palette, ending at night with the projects.
 */
 :root {
   --lcd-0: #dbe3a4;
@@ -31,6 +31,7 @@
   --night: #2c2766;
   --shell: #e2e0e9;
   --sun: #ffcf47;
+  --coral: #f58a62;
   --grape: #5f3a9e;
   --berry: #c4195a;
 
@@ -99,7 +100,7 @@ button {
 
 h2 {
   margin-bottom: 2.75rem;
-  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-size: clamp(1.125rem, 6vw, 3rem);
   line-height: 1.2;
 }
 
@@ -170,10 +171,11 @@ main > section::before {
 }
 
 .intro { --band: var(--sky); --above: var(--lcd-1); }
-#experience { --band: var(--dusk); --above: var(--sky); }
+#education { --band: var(--sun); --above: var(--sky); }
+#certifications { --band: var(--coral); --above: var(--sun); }
+#skills { --band: var(--shell); --above: var(--coral); }
+#experience { --band: var(--dusk); --above: var(--shell); }
 #projects { --band: var(--night); --above: var(--dusk); }
-#skills { --band: var(--shell); --above: var(--night); }
-#education { --band: var(--sun); --above: var(--shell); }
 
 /* Hero */
 
@@ -603,12 +605,6 @@ button[hidden] {
 
 /* Education */
 
-.cards {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.5rem;
-}
-
 /* GPA as a health bar */
 .gpa {
   display: flex;
@@ -644,8 +640,19 @@ button[hidden] {
   font-size: 1rem;
 }
 
+.cert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.cert > div {
+  flex: 1 1 14rem;
+}
+
 .award {
-  margin: -0.5rem 0 1rem -0.75rem;
+  margin: -0.5rem -0.75rem;
 }
 
 /* Footer: the bottom half of the shell */
@@ -724,8 +731,7 @@ footer .wrap {
   }
 
   .intro .wrap,
-  .entry,
-  .cards {
+  .entry {
     grid-template-columns: minmax(0, 1fr);
   }
 
