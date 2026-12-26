@@ -708,7 +708,8 @@ main > #experience { padding-bottom: calc(var(--section) + 17rem); }
   background: url("public/moon.png") 0 0 / 100%;
 }
 
-main > #education { padding-bottom: calc(var(--section) + 8rem); }
+main > #education { padding-bottom: 10rem; }
+main > #certifications { padding-top: 1.5rem; }
 .hills .near { inset: auto 0 -1px; height: 160px; background: url("public/hills.png") 50% 100% / 1280px repeat-x; }
 
 /* The city and hills already run into the next band, so no dither there. */
