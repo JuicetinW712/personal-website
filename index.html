@@ -13,7 +13,7 @@
     <link rel="preload" href="fonts/cabin-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
-    <noscript><style>.stage, .controls { display: none; }</style></noscript>
+    <noscript><style>.screen, .controls { display: none; }</style></noscript>
     <script defer src="chip8.js"></script>
   </head>
   <body>
@@ -31,16 +31,12 @@
         </nav>
       </div>
       <div class="wrap">
-        <div class="stage">
-          <canvas id="screen" class="screen" width="1280" height="640" tabindex="0" role="application" aria-label="Breakout game. The bricks spell Justin Wong. Left and right arrows move the paddle, space serves the ball."></canvas>
-        </div>
+        <canvas id="screen" class="screen" width="1280" height="640" tabindex="0" role="application" aria-label="Breakout game. The bricks spell Justin Wong. Left and right arrows move the paddle, space serves the ball."></canvas>
         <div class="controls">
           <p>
             This is a CHIP-8 program running in your browser.
-            <span class="how">
-              <span class="how-pointer">Steer with your mouse or the arrow keys.</span>
-              <span class="how-touch">Drag across the screen to steer.</span>
-            </span>
+            <span class="how-pointer">Steer with your mouse or the arrow keys.</span>
+            <span class="how-touch">Drag across the screen to steer.</span>
           </p>
           <div class="buttons">
             <button id="play" type="button">Play</button>
@@ -267,7 +263,11 @@
             <h3>University of Rochester</h3>
             <p>BS in Computer Science</p>
             <p class="when">August 2022 to May 2026, Rochester, NY</p>
-            <p><strong>GPA 3.96/4.00</strong></p>
+            <div class="gpa">
+              <span>GPA</span>
+              <div class="bar" aria-hidden="true"></div>
+              <span>3.96/4.00</span>
+            </div>
             <h4>Coursework</h4>
             <ul class="courses">
               <li>Data Structures and Algorithms</li>
