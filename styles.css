@@ -12,23 +12,27 @@
 }
 
 /*
-  Two materials, both from the original Game Boy.
-  On screen: four shades of green, square pixels, no curves.
-  On the shell: grey plastic, indigo lettering, magenta buttons.
+  The page plays through the handhelds in order: the hero is the original
+  four-shade green screen, then it switches to Game Boy Color, and the sky
+  runs from day to night on the way down to the projects.
 */
 :root {
   --lcd-0: #dbe3a4;
   --lcd-1: #b5c063;
-  --lcd-2: #6b8128;
   --lcd-3: #2a4007;
-
   --lcd-lit: var(--lcd-3);
   --lcd-unlit: #abb659;
 
-  --shell: #cfced6;
-  --ink: #25245c;
-  --button: #96164f;
-  --bezel: #5d5b70;
+  --ink: #1d1b45;
+  --paper: #fff;
+  --paper-shade: #c3d3ee;
+  --sky: #86d0f5;
+  --dusk: #2f74c0;
+  --night: #2c2766;
+  --shell: #e2e0e9;
+  --sun: #ffcf47;
+  --grape: #5f3a9e;
+  --berry: #c4195a;
 
   --px: 4px; /* one screen pixel */
   --tile: "Press Start 2P", monospace;
@@ -58,7 +62,7 @@ ol {
 
 body {
   background: var(--shell);
-  color: var(--lcd-3);
+  color: var(--ink);
   font: 400 1.125rem/1.55 "Cabin", "Gill Sans", "Gill Sans MT", sans-serif;
   -webkit-text-size-adjust: 100%;
 }
@@ -139,16 +143,16 @@ h4 {
 .window {
   margin: var(--px);
   padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--lcd-0);
+  background: var(--paper);
   box-shadow:
-    0 calc(var(--px) * -1) var(--lcd-3),
-    0 var(--px) var(--lcd-3),
-    calc(var(--px) * -1) 0 var(--lcd-3),
-    var(--px) 0 var(--lcd-3),
-    inset calc(var(--px) * -1) calc(var(--px) * -1) var(--lcd-1);
+    0 calc(var(--px) * -1) var(--ink),
+    0 var(--px) var(--ink),
+    calc(var(--px) * -1) 0 var(--ink),
+    var(--px) 0 var(--ink),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) var(--paper-shade);
 }
 
-/* Bands meet in a dither, which is how four shades fake a gradient. */
+/* Bands meet in a dither, which is how early handhelds faked a gradient. */
 main > section {
   position: relative;
   padding-block: var(--section);
@@ -165,21 +169,18 @@ main > section::before {
     conic-gradient(var(--above) 25%, transparent 0) 0 16px / 16px 16px repeat-x;
 }
 
-main > .intro::before {
-  content: none;
-}
-
-.intro { --band: var(--lcd-1); }
-#experience { --band: var(--lcd-2); --above: var(--lcd-1); }
-#projects { --band: var(--lcd-3); --above: var(--lcd-2); }
-#education { --band: var(--lcd-1); --above: var(--shell); }
-#skills { --band: var(--shell); --above: var(--lcd-3); }
+.intro { --band: var(--sky); --above: var(--lcd-1); }
+#experience { --band: var(--dusk); --above: var(--sky); }
+#projects { --band: var(--night); --above: var(--dusk); }
+#skills { --band: var(--shell); --above: var(--night); }
+#education { --band: var(--sun); --above: var(--shell); }
 
 /* Hero */
 
 .lcd {
   background: var(--lcd-1);
-  padding-block: 1.25rem 1rem;
+  color: var(--lcd-3);
+  padding-block: 1.25rem 2.25rem;
 }
 
 .masthead {
@@ -289,7 +290,7 @@ button[hidden] {
   display: none;
 }
 
-/* Intro: a Game Boy Camera portrait and a dialog window */
+/* Intro: a pixel portrait and a dialog window */
 
 .intro .wrap {
   display: grid;
@@ -298,28 +299,19 @@ button[hidden] {
   align-items: center;
 }
 
-main > .intro {
-  padding-top: clamp(2.5rem, 5vw, 4rem);
-}
-
 .portrait {
   margin: var(--px);
-  background: url("public/me.jpg") 30% 60% / 133.3%;
   box-shadow:
-    0 calc(var(--px) * -1) var(--lcd-3),
-    0 var(--px) var(--lcd-3),
-    calc(var(--px) * -1) 0 var(--lcd-3),
-    var(--px) 0 var(--lcd-3);
+    0 calc(var(--px) * -1) var(--ink),
+    0 var(--px) var(--ink),
+    calc(var(--px) * -1) 0 var(--ink),
+    var(--px) 0 var(--ink);
 }
 
 .portrait img,
 .logo img {
   width: 100%;
   image-rendering: pixelated;
-}
-
-.portrait:hover img {
-  opacity: 0;
 }
 
 .intro .window {
@@ -370,7 +362,7 @@ main > .intro {
   content: "";
   width: 12px;
   height: 20px;
-  background: currentColor;
+  background: var(--berry);
   clip-path: polygon(0 0, 33% 0, 33% 20%, 67% 20%, 67% 40%, 100% 40%, 100% 60%, 67% 60%, 67% 80%, 33% 80%, 33% 100%, 0 100%);
 }
 
@@ -393,8 +385,8 @@ main > .intro {
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.75rem 0.4rem;
-  background: var(--lcd-3);
-  color: var(--lcd-0);
+  background: var(--c);
+  color: var(--on);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
@@ -416,7 +408,7 @@ main > .intro {
 
 #experience h2,
 #projects {
-  color: var(--lcd-0);
+  color: #fff;
 }
 
 .timeline {
@@ -439,7 +431,7 @@ main > .intro {
   bottom: -2.5rem;
   left: calc(var(--logo) / 2 - 6px);
   width: 12px;
-  background: repeating-linear-gradient(var(--lcd-0) 0 12px, transparent 0 24px);
+  background: repeating-linear-gradient(var(--sun) 0 12px, transparent 0 24px);
 }
 
 .logo {
@@ -447,10 +439,10 @@ main > .intro {
   align-self: start;
   margin: var(--px);
   box-shadow:
-    0 calc(var(--px) * -1) var(--lcd-3),
-    0 var(--px) var(--lcd-3),
-    calc(var(--px) * -1) 0 var(--lcd-3),
-    var(--px) 0 var(--lcd-3);
+    0 calc(var(--px) * -1) var(--ink),
+    0 var(--px) var(--ink),
+    calc(var(--px) * -1) 0 var(--ink),
+    var(--px) 0 var(--ink);
 }
 
 .job header {
@@ -475,6 +467,14 @@ main > .intro {
   max-width: 68ch;
   padding-left: 1.25em;
   list-style: square;
+}
+
+.window li::marker {
+  color: var(--berry);
+}
+
+.entry li::marker {
+  color: var(--sun);
 }
 
 .window > ul:not([class]) li + li,
@@ -503,34 +503,18 @@ main > .intro {
   font-size: 1.25rem;
 }
 
-.entry .badges li {
-  background: var(--lcd-1);
-  color: var(--lcd-3);
-}
-
 .screens {
   --stripe: clamp(0.6rem, 1.3vw, 1.1rem);
   grid-column: 1 / -1;
   padding: clamp(1.75rem, 4vw, 3.25rem) clamp(0.75rem, 4vw, 3.25rem);
   border-radius: 0.75rem 0.75rem clamp(2.5rem, 7vw, 5.5rem) 0.75rem;
   background:
-    linear-gradient(#d0357e 0 0) 0 var(--stripe) / 100% 3px no-repeat,
-    linear-gradient(#8f8dff 0 0) 0 calc(var(--stripe) + 7px) / 100% 3px no-repeat,
-    var(--bezel);
-}
-
-.screens > * {
-  background: var(--lcd-0);
+    linear-gradient(90deg, #e8304f 20%, #8a4fd0 0 40%, #37b34a 0 60%, #ffcf47 0 80%, #2ea3e8 0) 50% var(--stripe) / 10rem 6px no-repeat,
+    #131120;
 }
 
 .screens img {
   width: 100%;
-}
-
-/* White becomes the lightest screen shade. */
-.pair span img,
-.diagram span img {
-  mix-blend-mode: multiply;
 }
 
 .pair {
@@ -539,23 +523,15 @@ main > .intro {
   gap: clamp(0.5rem, 1.5vw, 1.25rem);
 }
 
-.pair span,
-.diagram span {
-  display: block;
-  isolation: isolate;
-}
-
 .diagram {
   overflow-x: auto;
 }
 
 .diagram span {
+  display: block;
   min-width: 40rem;
   padding: 1rem;
-}
-
-.diagram span img {
-  filter: grayscale(1) contrast(1.15);
+  background: #fff;
 }
 
 /* Skills: cartridges, lying on the shell */
@@ -647,13 +623,13 @@ main > .intro {
   max-width: 22rem;
   height: 20px;
   margin: var(--px);
-  border: var(--px) solid var(--lcd-0);
-  background: linear-gradient(90deg, var(--lcd-3) 99%, var(--lcd-1) 0);
+  border: var(--px) solid var(--paper);
+  background: linear-gradient(90deg, #2fb457 99%, var(--paper-shade) 0);
   box-shadow:
-    0 calc(var(--px) * -1) var(--lcd-3),
-    0 var(--px) var(--lcd-3),
-    calc(var(--px) * -1) 0 var(--lcd-3),
-    var(--px) 0 var(--lcd-3);
+    0 calc(var(--px) * -1) var(--ink),
+    0 var(--px) var(--ink),
+    calc(var(--px) * -1) 0 var(--ink),
+    var(--px) 0 var(--ink);
 }
 
 .courses {
@@ -664,7 +640,7 @@ main > .intro {
 
 .courses li {
   padding: 0.3rem 0.8rem 0.4rem;
-  background: var(--lcd-1);
+  background: #ffe9a8;
   font-size: 1rem;
 }
 
@@ -676,7 +652,8 @@ main > .intro {
 
 footer {
   padding-block: var(--section);
-  color: var(--ink);
+  background: var(--grape);
+  color: #fff;
 }
 
 footer .wrap {
@@ -721,8 +698,8 @@ footer .wrap {
   width: 5.5rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #b5266a, var(--button) 60%);
-  box-shadow: 0 5px 0 #5f0c31;
+  background: radial-gradient(circle at 40% 35%, #ffe08a, var(--sun) 60%);
+  box-shadow: 0 5px 0 #b98500;
 }
 
 .ab a:hover {
@@ -731,13 +708,13 @@ footer .wrap {
 
 .ab a:active::before {
   transform: translateY(4px);
-  box-shadow: 0 1px 0 #5f0c31;
+  box-shadow: 0 1px 0 #b98500;
 }
 
 .speaker {
   width: 9rem;
   height: 7rem;
-  background: repeating-linear-gradient(90deg, #8c8a9c 0 0.6rem, transparent 0 1.68rem);
+  background: repeating-linear-gradient(90deg, #432577 0 0.6rem, transparent 0 1.68rem);
   transform: skewY(-22deg);
 }
 
