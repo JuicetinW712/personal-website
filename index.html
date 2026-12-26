@@ -1,444 +1,215 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Justin Wong - Software Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Justin Wong, software developer</title>
+    <meta name="description" content="Justin Wong is a software developer in Brooklyn who works on cloud infrastructure and full-stack web apps, and writes emulators for fun." />
+    <meta property="og:title" content="Justin Wong, software developer" />
+    <meta property="og:description" content="Cloud infrastructure, full-stack web apps, and emulators." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#b5c063" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23b5c063' d='M0 0h12v12H0z'/%3E%3Cpath fill='%232a4007' d='M8 2h2v7H9v1H3V9H2V7h2v1h4z'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/cabin-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <noscript><style>.screen, .controls { display: none; }</style></noscript>
+    <script type="module" src="chip8.js"></script>
   </head>
   <body>
-    <div class="container">
-      <header class="header">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="lcd">
+      <div class="wrap masthead">
         <h1>Justin Wong</h1>
-        <div class="contact-info">
-          <span>Brooklyn, NY</span>
-          <span>sjustin.wong347@gmail.com</span>
-          <span
-            ><a href="https://www.linkedin.com/in/justin-wong-w23/"
-              >LinkedIn</a
-            ></span
-          >
-        </div>
-      </header>
-
-      <div class="content">
-        <section class="section">
-          <h2>About Me</h2>
-          <div class="about-me">
-            <div>
-              <img
-                src="public/me.jpg"
-                alt="my-image"
-                width="300"
-                height="300"
-              />
-            </div>
-            <div>
-              <p>
-                Hi! I'm Justin, a senior studying Computer Science at the
-                University of Rochester. I'm passionate about everything
-                computers, from emulators to full stack web applications to ML.
-                Name it, I'm into it. Currently, I'm learning more about the
-                Cloud and how it can be utilized to create robust and scalable
-                applications.
-              </p>
-              <br />
-              <p>Please reach out to me if you have any open opportunities!</p>
-            </div>
-          </div>
-        </section>
-        <section class="section">
-          <h2>Education</h2>
-          <div class="education-item">
-            <div class="item-header">
-              <div>
-                <div class="item-title">University of Rochester</div>
-                <div class="item-company">
-                  Bachelor of Science in Computer Science
-                </div>
-              </div>
-              <div class="item-date">August 2022 – May 2026</div>
-            </div>
-            <div class="item-location">Rochester, NY</div>
-            <div class="item-description">
-              <div class="gpa">GPA: 3.96/4.00</div>
-              <div class="coursework">
-                <strong>Relevant coursework:</strong> Data Structures and
-                Algorithms, Design and Analysis of Efficient Algorithms,
-                Collaborative Programming and Software Design, Computer Systems,
-                Data Science at Scale
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <h2>Certifications</h2>
-          <div class="certification-item">
-            <div class="item-header">
-              <div class="item-header-left">
-                <img
-                  src="https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-Cloud-Practitioner_badge.634f8a21af2e0e956ed8905a72366146ba22b74c.png"
-                  alt="AWS Cloud Practitioner Badge"
-                  class="certification-badge"
-                  width="80"
-                  height="80"
-                />
-                <div>
-                  <div class="item-title">AWS Certified Cloud Practitioner</div>
-                  <div class="item-company">Amazon Web Services</div>
-                </div>
-              </div>
-              <div class="item-date">July 2025</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <h2>Skills</h2>
-          <div class="skills-grid">
-            <div class="skill-category">
-              <h3>Languages</h3>
-              <div class="skill-list">
-                <img
-                  src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"
-                  alt="Python"
-                />
-                <img
-                  src="https://img.shields.io/badge/Go-%2300ADD8.svg?style=for-the-badge&logo=go&logoColor=white"
-                  alt="Go"
-                />
-                <img
-                  src="https://custom-icon-badges.demolab.com/badge/C%23-%23239120.svg?style=for-the-badge&logo=cshrp&logoColor=white"
-                  alt="C#"
-                />
-                <img
-                  src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white"
-                  alt="HTML5"
-                />
-                <img
-                  src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white"
-                  alt="CSS3"
-                />
-                <img
-                  src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"
-                  alt="JavaScript"
-                />
-                <img
-                  src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white"
-                  alt="TypeScript"
-                />
-                <img
-                  src="https://img.shields.io/badge/sql-%23005C84.svg?style=for-the-badge&logo=postgresql&logoColor=white"
-                  alt="SQL"
-                />
-              </div>
-            </div>
-            <div class="skill-category">
-              <h3>Frameworks</h3>
-              <div class="skill-list">
-                <img
-                  src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white"
-                  alt=".NET"
-                />
-                <img
-                  src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white"
-                  alt="FastAPI"
-                />
-                <img
-                  src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white"
-                  alt="Angular"
-                />
-                <img
-                  src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"
-                  alt="React"
-                />
-              </div>
-            </div>
-            <div class="skill-category">
-              <h3>DevOps & Cloud</h3>
-              <div class="skill-list">
-                <img
-                  src="https://custom-icon-badges.demolab.com/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=aws&logoColor=white"
-                  alt="AWS"
-                />
-                <img
-                  src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"
-                  alt="Docker"
-                />
-                <img
-                  src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white"
-                  alt="Kubernetes"
-                />
-                <img
-                  src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white"
-                  alt="Terraform"
-                />
-                <img
-                  src="https://img.shields.io/badge/GitLab_CI/CD-330F63?style=for-the-badge&logo=gitlab&logoColor=white"
-                  alt="GitLab"
-                />
-              </div>
-            </div>
-            <div class="skill-category">
-              <h3>Tools</h3>
-              <div class="skill-list">
-                <img
-                  src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"
-                  alt="Git"
-                />
-                <img
-                  src="https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white"
-                  alt="Grafana"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <h2>Experience</h2>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-content experience-item">
-                <div class="item-header">
-                  <div class="item-header-left">
-                    <img
-                      src="https://yt3.googleusercontent.com/Sc5-mkG_N-0bDW-eeE-ffFR5BtTZqdk1YxgVrxJckHBTr6-6JmMqJE4QRSHJf5C7ocusX8zJsw=s900-c-k-c0x00ffffff-no-rj"
-                      alt="Federal Reserve Logo"
-                      class="company-logo"
-                    />
-                    <div>
-                      <div class="item-title">Software Developer Intern</div>
-                      <div class="item-company">
-                        Federal Reserve Bank of St Louis
-                      </div>
-                    </div>
-                  </div>
-                  <div class="item-date">June 2025 - May 2026</div>
-                </div>
-                <div class="item-location">St Louis, MO</div>
-                <div class="item-description">
-                  <ul>
-                    <li>Improved cloud deployment reliability by building a test application (Angular, .NET, DynamoDB) to validate
-pipeline changes before releases</li>
-                    <li>Reduced manual configuration drift and setup time by automating AWS infrastructure deployments with reusable Terraform CI/CD pipelines</li>
-                    <li>Enhanced observability for 12 new microservices by implementing custom alerts and Grafana dashboards</li>
-                    <li>Improved robustness by migrating to new RDS load balancers and upgrading existing Python Lambda functions</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-content experience-item">
-                <div class="item-header">
-                  <div class="item-header-left">
-                    <img
-                      src="public/Si4nhPyt_400x400.jpg"
-                      alt="M&T Bank Logo"
-                      class="company-logo"
-                    />
-                    <div>
-                      <div class="item-title">Software Engineer Intern</div>
-                      <div class="item-company">M&T Bank</div>
-                    </div>
-                  </div>
-                  <div class="item-date">June 2024 - August 2024</div>
-                </div>
-                <div class="item-location">Buffalo, NY</div>
-                <div class="item-description">
-                  <ul>
-                    <li>
-                      Streamlined mortgage application processing across 900+
-                      bank branches by consolidating four mortgage form
-                      applications into a single unified web app (Angular, .NET
-                      Core)
-                    </li>
-                    <li>
-                      Reduced security risks by integrating automated Veracode
-                      vulnerability scans into the CI/CD pipeline.
-                    </li>
-                    <li>
-                      Improved code quality and reliability by implementing unit
-                      tests in Jasmine with 98%+ code coverage
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-content experience-item">
-                <div class="item-header">
-                  <div class="item-header-left">
-                    <img
-                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNobNAvleEG-GvQsEWAKNFnJUvlI7iNBOuNQ&s"
-                      alt="MDRC Logo"
-                      class="company-logo"
-                    />
-                    <div>
-                      <div class="item-title">
-                        Information Technology Intern
-                      </div>
-                      <div class="item-company">MDRC</div>
-                    </div>
-                  </div>
-                  <div class="item-date">July 2023 - August 2023</div>
-                </div>
-                <div class="item-location">Manhattan, NY</div>
-                <div class="item-description">
-                  <ul>
-                    <li>
-                      Proactively troubleshooted hardware malfunctions and
-                      software conflicts across 30+ tickets, improving
-                      operational efficiency and reducing overall worker
-                      downtime
-                    </li>
-                    <li>
-                      Simplified IT asset management by creating a unified Excel
-                      spreadsheet for managing devices and software licenses
-                    </li>
-                    <li>
-                      Analyzed event logs for suspicious activity following
-                      phishing reports, ensuring no sensitive company data was
-                      leaked
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-content experience-item">
-                <div class="item-header">
-                  <div class="item-header-left">
-                    <img
-                      src="public/cssi.jpg"
-                      alt="Google Logo"
-                      class="company-logo"
-                    />
-                    <div>
-                      <div class="item-title">CSSI Scholar</div>
-                      <div class="item-company">Google CSSI</div>
-                    </div>
-                  </div>
-                  <div class="item-date">July 2022 - August 2022</div>
-                </div>
-                <div class="item-location">Remote</div>
-                <div class="item-description">
-                  <ul>
-                    <li>
-                      Collaborated with a team of 3 developers to build a movie
-                      recommendation website featuring interactive search
-                      results from IMDB (via the MovieDB API)
-                    </li>
-                    <li>
-                      Designed mockups to outline the application’s layout and
-                      core functionality
-                    </li>
-                    <li>
-                      Delivered a collaborative final presentation live to
-                      Google employees and community leaders
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <h2>Projects</h2>
-          <div class="project-item">
-            <div class="item-header">
-              <div>
-                <div class="item-title">Tweet Sentiment Analysis</div>
-                <div class="item-company">Python, Spark, MLflow</div>
-              </div>
-            </div>
-            <div class="item-description">
-              <ul>
-                <li>
-                  Developed a multi-stage (Bronze, Silver, Gold) streaming
-                  pipeline using Spark Structured Streaming & Delta Lake for
-                  real-time tweet sentiment analysis
-                </li>
-                <li>
-                  Leveraged MLflow to systematically track performance metrics
-                  (precision, recall, F1-score) across different models and
-                  datasets to ensure reproducibility and continuous monitoring
-                </li>
-                <li>
-                  Performed exploratory data analysis and data visualization to
-                  gain key insights into notable figures, sentiment
-                  distribution, and changes in sentiment across time
-                </li>
-              </ul>
-            </div>
-            <div class="item-image-container">
-              <img class="item-image" src="public/streaming_pipeline.png" />
-            </div>
-          </div>
-          <div class="project-item">
-            <div class="item-header">
-              <div>
-                <div class="item-title">Game Boy Emulator</div>
-                <div class="item-company">Go, Ebitengine</div>
-              </div>
-            </div>
-            <div class="item-description">
-              <ul>
-                <li>
-                  Built a Game Boy emulator in Go with support for the complete
-                  Sharp LR35902 CPU instruction set
-                </li>
-                <li>
-                  Implemented a Picture Processing Unit (PPU) for tile-base
-                  rendering and sprite support
-                </li>
-                <li>
-                  Developed a Memory Management Unit (MMU) to manage ROM and RAM
-                  bank swapping
-                </li>
-                <li>Enabled web support via WASM</li>
-              </ul>
-            </div>
-            <div class="item-image-container">
-              <img class="item-image" src="public/wordle.png" />
-            </div>
-          </div>
-          <div class="project-item">
-            <div class="item-header">
-              <div>
-                <div class="item-title">CHIP8 Emulator</div>
-                <div class="item-company">C++, SDL2</div>
-              </div>
-            </div>
-            <div class="item-description">
-              <ul>
-                <li>
-                  Developed a fully functional CHIP-8 emulator from scratch in
-                  C++, implementing the complete instruction set, stack-based
-                  subroutines, ROM parser, and timers
-                </li>
-                <li>
-                  Integrated SDL2 for real-time graphics rendering and keyboard
-                  input mapping
-                </li>
-                <li>
-                  Created a test suite to validate the functionality of all 35
-                  instruction opcodes
-                </li>
-              </ul>
-            </div>
-            <div class="item-image-container">
-              <img class="item-image" src="public/chip8_pong.png" />
-              <img class="item-image" src="public/chip8_tetris.png" />
-            </div>
-          </div>
-        </section>
+        <nav aria-label="Sections">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+        </nav>
       </div>
-    </div>
+      <div class="wrap">
+        <canvas id="screen" class="screen" width="1280" height="640" tabindex="0" role="application" aria-label="Breakout game. The bricks spell Justin Wong. Left and right arrows move the paddle, space serves the ball."></canvas>
+        <div class="controls">
+          <p>
+            This is a CHIP-8 program running in your browser, and my name is made of breakout bricks.
+            <span class="how-pointer">Steer with your mouse or the arrow keys.</span>
+            <span class="how-touch">Drag across the screen to steer.</span>
+          </p>
+          <div class="buttons">
+            <button id="play" type="button">Play</button>
+            <button id="redraw" type="button" class="quiet" hidden>Redraw my name</button>
+          </div>
+          <p id="status" role="status"></p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="wrap" tabindex="-1">
+      <section class="intro" aria-label="About me">
+        <img src="public/me.jpg" alt="Justin smiling and making a peace sign in front of a waterfall and autumn trees" width="400" height="400" />
+        <div>
+          <p class="lead">
+            I’m a software developer from Brooklyn. I’m into everything computers, from emulators to
+            full-stack web apps to machine learning.
+          </p>
+          <p>
+            Lately I’ve been going deeper on the cloud, and on what it takes to build applications that
+            are robust and scale well. If you have an open role, I’d like to hear about it.
+          </p>
+          <p class="contact">
+            <a class="button" href="mailto:sjustin.wong347@gmail.com">Email me</a>
+            <a href="https://www.linkedin.com/in/justin-wong-w23/">LinkedIn</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+
+        <article class="entry">
+          <header>
+            <h3>Federal Reserve Bank of St. Louis</h3>
+            <p>Software Developer Intern</p>
+            <p class="when">June 2025 to May 2026<br />St. Louis, MO</p>
+          </header>
+          <ul>
+            <li>Built a test application in Angular, .NET and DynamoDB that validates pipeline changes before release, making cloud deployments more reliable</li>
+            <li>Automated AWS infrastructure deployments with reusable Terraform CI/CD pipelines, cutting setup time and configuration drift</li>
+            <li>Added custom alerts and Grafana dashboards for 12 new microservices</li>
+            <li>Migrated to new RDS load balancers and upgraded existing Python Lambda functions</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <header>
+            <h3>M&amp;T Bank</h3>
+            <p>Software Engineer Intern</p>
+            <p class="when">June to August 2024<br />Buffalo, NY</p>
+          </header>
+          <ul>
+            <li>Combined four mortgage forms into a single Angular and .NET Core web app, streamlining applications across 900+ bank branches</li>
+            <li>Added automated Veracode vulnerability scans to the CI/CD pipeline</li>
+            <li>Wrote Jasmine unit tests reaching more than 98% code coverage</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <header>
+            <h3>MDRC</h3>
+            <p>Information Technology Intern</p>
+            <p class="when">July to August 2023<br />Manhattan, NY</p>
+          </header>
+          <ul>
+            <li>Resolved hardware and software problems across 30+ tickets, reducing downtime for staff</li>
+            <li>Brought device and software license records together in one spreadsheet</li>
+            <li>Analyzed event logs after phishing reports to make sure no sensitive data had leaked</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <header>
+            <h3>Google CSSI</h3>
+            <p>Computer Science Summer Institute Scholar</p>
+            <p class="when">July to August 2022<br />Remote</p>
+          </header>
+          <ul>
+            <li>Built a movie recommendation site with a team of three, with interactive search powered by the MovieDB API</li>
+            <li>Designed mockups for the application’s layout and core features</li>
+            <li>Presented the finished project live to Google employees and community leaders</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <article class="entry">
+          <img class="wide" src="public/gameboy_wordyl.png" alt="The emulator running Game Boy Wordyl, beside a green debug panel showing the frame rate, CPU registers, flags and timers" width="1520" height="723" loading="lazy" />
+          <header>
+            <h3>Game Boy emulator</h3>
+            <p>Go, Ebitengine</p>
+          </header>
+          <ul>
+            <li>Supports the complete Sharp LR35902 CPU instruction set</li>
+            <li>Renders tiles and sprites through an emulated Picture Processing Unit</li>
+            <li>Swaps ROM and RAM banks through a Memory Management Unit</li>
+            <li>Runs on the web through WebAssembly</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="pair">
+            <img src="public/chip8_pong.png" alt="Pong running in the CHIP-8 emulator, with the score at 1 to 0" width="1000" height="747" loading="lazy" />
+            <img src="public/chip8_tetris.png" alt="Tetris running in the CHIP-8 emulator" width="1000" height="747" loading="lazy" />
+          </div>
+          <header>
+            <h3>CHIP-8 emulator</h3>
+            <p>C++, SDL2</p>
+          </header>
+          <ul>
+            <li>Written from scratch with the complete instruction set, stack-based subroutines, a ROM parser and timers</li>
+            <li>Uses SDL2 for real-time graphics and keyboard input</li>
+            <li>Has a test suite covering all 35 opcodes</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="diagram" tabindex="0" role="region" aria-label="Pipeline diagram, scrolls sideways on small screens">
+            <img src="public/streaming_pipeline.png" alt="Pipeline diagram: raw JSON tweets stream through three Delta Lake tables. The first feeds exploratory analysis, the second connects to MLflow and a Hugging Face sentiment classifier, and the third is aggregated into the top 20 positive and negative mentions." width="1012" height="436" loading="lazy" />
+          </div>
+          <header>
+            <h3>Tweet sentiment analysis</h3>
+            <p>Python, Spark, MLflow</p>
+          </header>
+          <ul>
+            <li>Streams tweets through bronze, silver and gold stages in real time with Spark Structured Streaming and Delta Lake</li>
+            <li>Tracks precision, recall and F1 score in MLflow across models and datasets, so results are reproducible</li>
+            <li>Explores who gets mentioned, how sentiment is distributed and how it shifts over time</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <dl>
+          <div><dt>Languages</dt><dd>Python, Go, C#, TypeScript, JavaScript, SQL, HTML, CSS</dd></div>
+          <div><dt>Frameworks</dt><dd>.NET, FastAPI, Angular, React</dd></div>
+          <div><dt>Cloud and DevOps</dt><dd>AWS, Terraform, Kubernetes, Docker, GitLab CI/CD</dd></div>
+          <div><dt>Tools</dt><dd>Git, Grafana</dd></div>
+        </dl>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <article class="entry">
+          <header>
+            <h3>University of Rochester</h3>
+            <p>BS in Computer Science</p>
+            <p class="when">August 2022 to May 2026<br />Rochester, NY</p>
+          </header>
+          <div>
+            <p>GPA 3.96 out of 4.00</p>
+            <p>
+              Coursework included Data Structures and Algorithms, Design and Analysis of Efficient
+              Algorithms, Collaborative Programming and Software Design, Computer Systems, and Data
+              Science at Scale.
+            </p>
+          </div>
+        </article>
+        <article class="entry">
+          <header>
+            <h3>AWS Certified Cloud Practitioner</h3>
+            <p>Amazon Web Services</p>
+            <p class="when">July 2025</p>
+          </header>
+        </article>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>Have a role or a project in mind?</p>
+      <a href="mailto:sjustin.wong347@gmail.com">sjustin.wong347@gmail.com</a>
+    </footer>
   </body>
 </html>
