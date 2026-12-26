@@ -571,6 +571,12 @@ button[hidden] {
   gap: 2.75rem var(--gap);
 }
 
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
 .group {
   padding: 0;
   box-shadow:
@@ -581,6 +587,12 @@ button[hidden] {
     calc(var(--px) * 3) calc(var(--px) * 3) rgb(20 18 60 / 0.28);
 }
 
+/* Languages and Cloud take up the slack so both sides end level */
+.languages,
+.cloud {
+  flex: 1;
+}
+
 .group h3 {
   margin: 0;
   font: 700 1.5rem/1.25 "Cabin", "Gill Sans", "Gill Sans MT", sans-serif;
@@ -589,9 +601,9 @@ button[hidden] {
   color: #fff;
 }
 
-.backend { --tab: #2766ad; }
+.languages { --tab: #2766ad; }
 .tools { --tab: var(--ink); }
-.frontend { --tab: var(--berry); }
+.frameworks { --tab: var(--berry); }
 .cloud { --tab: var(--grape); }
 
 .skills {
@@ -769,9 +781,19 @@ footer .wrap {
   font-size: 1.25rem;
 }
 
+/* One column, back in reading order */
 @media (max-width: 62rem) {
   .skill-grid {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .tools {
+    order: 1;
   }
 }
 
