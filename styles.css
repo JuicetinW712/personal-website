@@ -26,6 +26,7 @@
   --ink: #1d1b45;
   --paper: #fff;
   --paper-shade: #c3d3ee;
+  --slab: #8fa6d6;
   --sky: #86d0f5;
   --dusk: #2f74c0;
   --night: #2c2766;
@@ -140,17 +141,23 @@ h4 {
   position: absolute;
 }
 
-/* A window: pixel frame with notched corners, and a shadow line inside. */
+/* A window: a thick slab with a pixel frame, a front edge and a cast shadow. */
 .window {
   margin: var(--px);
   padding: clamp(1.25rem, 3vw, 2rem);
   background: var(--paper);
   box-shadow:
+    inset calc(var(--px) * -1) calc(var(--px) * -1) var(--paper-shade),
     0 calc(var(--px) * -1) var(--ink),
     0 var(--px) var(--ink),
     calc(var(--px) * -1) 0 var(--ink),
     var(--px) 0 var(--ink),
-    inset calc(var(--px) * -1) calc(var(--px) * -1) var(--paper-shade);
+    0 calc(var(--px) * 2) var(--slab),
+    0 calc(var(--px) * 3) var(--slab),
+    calc(var(--px) * -1) calc(var(--px) * 3) var(--ink),
+    var(--px) calc(var(--px) * 3) var(--ink),
+    0 calc(var(--px) * 4) var(--ink),
+    calc(var(--px) * 3) calc(var(--px) * 7) rgb(20 18 60 / 0.28);
 }
 
 /* Bands meet in a dither, which is how early handhelds faked a gradient. */
@@ -158,6 +165,11 @@ main > section {
   position: relative;
   padding-block: var(--section);
   background: var(--band);
+  overflow: clip;
+}
+
+main > section > .wrap {
+  position: relative;
 }
 
 main > section::before {
@@ -447,6 +459,10 @@ button[hidden] {
     var(--px) 0 var(--ink);
 }
 
+.job .window {
+  position: relative;
+}
+
 .job header {
   display: flex;
   flex-wrap: wrap;
@@ -498,6 +514,12 @@ button[hidden] {
 
 .entry + .entry {
   margin-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+/* Keeps stars from showing between words */
+.entry > header,
+.entry > ul {
+  background: var(--night);
 }
 
 .entry h3 {
@@ -655,6 +677,67 @@ button[hidden] {
   margin: -0.5rem -0.75rem;
 }
 
+/* Scenery: pixel layers that drift at different speeds as you scroll */
+
+.scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scenery i {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+}
+
+.sky .far { background: url("public/clouds_far.png") 0 2.5rem / 900px repeat-x; opacity: 0.75; }
+.sky .near { background: url("public/clouds_near.png") 5rem 100% / 1200px repeat-x; }
+
+main > #experience { padding-bottom: calc(var(--section) + 17rem); }
+.city i { inset: auto 0 0; height: 288px; background: 50% 100% / 1280px repeat-x; }
+.city .far { background-image: url("public/city_far.png"); bottom: 56px; }
+.city .bridge { background-image: url("public/city_bridge.png"); bottom: 28px; }
+.city .near { background-image: url("public/city_near.png"); bottom: -1px; }
+
+.space .stars { background: url("public/stars.png") 0 0 / 480px; }
+.space .moon {
+  inset: 4.5rem max(var(--gutter), 50vw - 36rem) auto auto;
+  width: 120px;
+  height: 120px;
+  background: url("public/moon.png") 0 0 / 100%;
+}
+
+main > #education { padding-bottom: calc(var(--section) + 8rem); }
+.hills .near { inset: auto 0 -1px; height: 160px; background: url("public/hills.png") 50% 100% / 1280px repeat-x; }
+
+/* The city and hills already run into the next band, so no dither there. */
+#projects::before,
+#certifications::before {
+  content: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scenery i {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    .sky .far { --drift: 40px; }
+    .sky .near { --drift: -50px; }
+    .city .far { --drift: 70px; }
+    .city .bridge { --drift: 36px; }
+    .space .stars { --drift: 90px; }
+    .space .moon { --drift: 48px; }
+  }
+}
+
+@keyframes drift {
+  from { transform: translateY(calc(var(--drift, 0px) * -1)); }
+  to { transform: translateY(var(--drift, 0px)); }
+}
+
 /* Footer: the bottom half of the shell */
 
 footer {
@@ -779,6 +862,11 @@ footer .wrap {
 
   .cartridge {
     width: 6.5rem;
+  }
+
+  .space .moon {
+    width: 80px;
+    height: 80px;
   }
 
   .gpa {
