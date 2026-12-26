@@ -97,6 +97,7 @@ main:focus {
 h1,
 h2,
 h3,
+.job h4,
 .lead,
 button {
   font-family: var(--tile);
@@ -451,6 +452,17 @@ button[hidden] {
   left: calc(var(--logo) / 2 - 6px);
   width: 12px;
   background: repeating-linear-gradient(var(--sun) 0 12px, transparent 0 24px);
+}
+
+.earlier {
+  margin: 4rem 0 1.75rem;
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.job h4 {
+  margin: 0 0 0.6rem;
+  line-height: 1.5;
 }
 
 .logo {
@@ -816,6 +828,7 @@ footer .wrap {
   }
 
   h3,
+  .job h4,
   .entry h3 {
     font-size: 1rem;
   }

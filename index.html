@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Justin Wong, software developer</title>
-    <meta name="description" content="Justin Wong is a software developer in Brooklyn who works on cloud infrastructure and full-stack web apps, and writes emulators for fun." />
-    <meta property="og:title" content="Justin Wong, software developer" />
-    <meta property="og:description" content="Cloud infrastructure, full-stack web apps, and emulators." />
+    <title>Justin Wong, software engineer</title>
+    <meta name="description" content="Justin Wong is a software engineer from Brooklyn interested in backend development and DevOps." />
+    <meta property="og:title" content="Justin Wong, software engineer" />
+    <meta property="og:description" content="Backend development, DevOps, and emulators." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://juicetinw712.github.io/personal-website/" />
     <meta property="og:image" content="https://juicetinw712.github.io/personal-website/public/share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Justin Wong, software developer, in chunky pixels on a green handheld screen" />
+    <meta property="og:image:alt" content="Justin Wong, software engineer, in chunky pixels on a green handheld screen" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#b5c063" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23b5c063' d='M0 0h12v12H0z'/%3E%3Cpath fill='%232a4007' d='M8 2h2v7H9v1H3V9H2V7h2v1h4z'/%3E%3C/svg%3E" />
@@ -63,8 +63,9 @@
         <div class="window">
           <p class="lead">Hi, I'm Justin!</p>
           <p>
-            I'm a software developer from Brooklyn. I'm into everything computers, from emulators to
-            designing scalable systems. Feel free to reach out!
+            I'm a software engineer from Brooklyn interested in backend development and DevOps. I
+            currently work at UBS, and in my free time I build things like emulators. Feel free to
+            reach out!
           </p>
           <ul class="menu">
             <li><a href="mailto:sjustin.wong347@gmail.com">Email me</a></li>
@@ -150,20 +151,21 @@
               </ul>
             </article>
           </li>
+        </ol>
+        <h3 class="earlier">Earlier</h3>
+        <ol class="timeline">
           <li class="job">
             <div class="logo"><img src="public/sprite_mdrc.png" alt="" width="72" height="72" /></div>
             <article class="window">
               <header>
                 <div>
-                  <h3>MDRC</h3>
+                  <h4>MDRC</h4>
                   <p>Information Technology Intern</p>
                 </div>
                 <p class="when">July 2023 - August 2023<br />Manhattan, NY</p>
               </header>
               <ul>
-                <li>Proactively troubleshot hardware malfunctions and software conflicts, improving operational efficiency and reducing overall worker downtime</li>
                 <li>Simplified IT asset management by creating a unified Excel spreadsheet for managing devices and software licenses</li>
-                <li>Analyzed event logs for suspicious activity following phishing reports, ensuring no sensitive company data was leaked</li>
               </ul>
               <ul class="badges" aria-label="Built with">
                 <li style="--c: #217346; --on: #fff"><svg aria-hidden="true"><use href="#i-microsoftexcel" /></svg>Excel</li>
@@ -175,15 +177,13 @@
             <article class="window">
               <header>
                 <div>
-                  <h3>Google CSSI</h3>
+                  <h4>Google CSSI</h4>
                   <p>Computer Science Summer Institute Scholar</p>
                 </div>
                 <p class="when">July 2022 - August 2022<br />Remote</p>
               </header>
               <ul>
                 <li>Collaborated with a team of 3 developers to build a movie recommendation website featuring interactive search results from IMDB (via the MovieDB API)</li>
-                <li>Designed mockups to outline the application's layout and core functionality</li>
-                <li>Delivered a collaborative final presentation live to Google employees and community leaders</li>
               </ul>
               <ul class="badges" aria-label="Built with">
                 <li style="--c: #C9401B; --on: #fff"><svg aria-hidden="true"><use href="#i-html5" /></svg>HTML</li>
@@ -200,27 +200,7 @@
       <section id="projects">
         <div class="scenery space" aria-hidden="true"><i class="stars"></i><i class="moon"></i></div>
         <div class="wrap">
-        <h2>Projects</h2>
-
-        <article class="entry">
-          <div class="screens diagram" tabindex="0" role="region" aria-label="Pipeline diagram, scrolls sideways on small screens">
-            <span><img src="public/streaming_pipeline.png" alt="Pipeline diagram: raw JSON tweets stream through three Delta Lake tables. The first feeds exploratory analysis, the second connects to MLflow and a Hugging Face sentiment classifier, and the third is aggregated into the top 20 positive and negative mentions." width="1012" height="436" loading="lazy" /></span>
-          </div>
-          <header>
-            <h3>Tweet sentiment analysis</h3>
-            <ul class="badges" aria-label="Built with">
-              <li style="--c: #3776AB; --on: #fff"><svg aria-hidden="true"><use href="#i-python" /></svg>Python</li>
-              <li style="--c: #F0702E; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-apachespark" /></svg>Spark</li>
-              <li style="--c: #00ADD4; --on: #1a1a1a">Delta Lake</li>
-              <li style="--c: #0194E2; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-mlflow" /></svg>MLflow</li>
-            </ul>
-          </header>
-          <ul>
-            <li>Developed a multi-stage (Bronze, Silver, Gold) streaming pipeline using Spark Structured Streaming &amp; Delta Lake for real-time tweet sentiment analysis</li>
-            <li>Leveraged MLflow to systematically track performance metrics (precision, recall, F1-score) across different models and datasets to ensure reproducibility and continuous monitoring</li>
-            <li>Performed exploratory data analysis and data visualization to gain key insights into notable figures, sentiment distribution, and changes in sentiment across time</li>
-          </ul>
-        </article>
+        <h2>Personal projects</h2>
 
         <article class="entry">
           <div class="screens"><img src="public/gameboy_wordyl.png" alt="The emulator running Game Boy Wordyl, beside a green debug panel showing the frame rate, CPU registers, flags and timers" width="2424" height="1152" loading="lazy" /></div>
@@ -256,6 +236,26 @@
             <li>Developed a fully functional CHIP-8 emulator from scratch in C++, implementing the complete instruction set, stack-based subroutines, ROM parser, and timers</li>
             <li>Integrated SDL2 for real-time graphics rendering and keyboard input mapping</li>
             <li>Created a test suite to validate the functionality of all 35 instruction opcodes</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="screens diagram" tabindex="0" role="region" aria-label="Pipeline diagram, scrolls sideways on small screens">
+            <span><img src="public/streaming_pipeline.png" alt="Pipeline diagram: raw JSON tweets stream through three Delta Lake tables. The first feeds exploratory analysis, the second connects to MLflow and a Hugging Face sentiment classifier, and the third is aggregated into the top 20 positive and negative mentions." width="1012" height="436" loading="lazy" /></span>
+          </div>
+          <header>
+            <h3>Tweet sentiment analysis</h3>
+            <ul class="badges" aria-label="Built with">
+              <li style="--c: #3776AB; --on: #fff"><svg aria-hidden="true"><use href="#i-python" /></svg>Python</li>
+              <li style="--c: #F0702E; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-apachespark" /></svg>Spark</li>
+              <li style="--c: #00ADD4; --on: #1a1a1a">Delta Lake</li>
+              <li style="--c: #0194E2; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-mlflow" /></svg>MLflow</li>
+            </ul>
+          </header>
+          <ul>
+            <li>Developed a multi-stage (Bronze, Silver, Gold) streaming pipeline using Spark Structured Streaming &amp; Delta Lake for real-time tweet sentiment analysis</li>
+            <li>Leveraged MLflow to systematically track performance metrics (precision, recall, F1-score) across different models and datasets to ensure reproducibility and continuous monitoring</li>
+            <li>Performed exploratory data analysis and data visualization to gain key insights into notable figures, sentiment distribution, and changes in sentiment across time</li>
           </ul>
         </article>
         </div>
@@ -357,7 +357,7 @@
       <div class="wrap">
         <div class="signoff">
           <h2>Get in touch</h2>
-          <p>Have a role or a project in mind? Write to me at <a href="mailto:sjustin.wong347@gmail.com">sjustin.wong347@gmail.com</a>.</p>
+          <p>Email me at <a href="mailto:sjustin.wong347@gmail.com">sjustin.wong347@gmail.com</a> or find me on <a href="https://www.linkedin.com/in/justin-wong-w23/">LinkedIn</a>.</p>
         </div>
         <ul class="menu">
           <li><a href="mailto:sjustin.wong347@gmail.com">Email me</a></li>
