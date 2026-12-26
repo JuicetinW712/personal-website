@@ -629,12 +629,6 @@ button[hidden] {
   width: 3rem;
   aspect-ratio: 1;
   background: var(--c);
-  clip-path: polygon(
-    0 var(--px), var(--px) var(--px), var(--px) 0,
-    calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
-    100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%,
-    var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px))
-  );
 }
 
 .icon svg {
