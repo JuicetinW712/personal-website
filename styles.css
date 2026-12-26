@@ -349,7 +349,7 @@ button[hidden] {
 .menu,
 .badges,
 .timeline,
-.shelf ul,
+.slots,
 .courses {
   padding: 0;
   list-style: none;
@@ -558,71 +558,81 @@ button[hidden] {
   background: #fff;
 }
 
-/* Skills: cartridges, lying on the shell */
+/* Skills: a bag screen, with cartridges sorted into pockets */
 
 #skills {
-  color: var(--ink);
+  background: conic-gradient(#d6d3e2 25%, var(--band) 0 50%, #d6d3e2 0 75%, var(--band) 0) 50% 0 / 128px 128px;
 }
 
-.shelves {
+.bag {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.75rem var(--gap);
+}
+
+.side {
   display: flex;
-  flex-wrap: wrap;
-  gap: 2.75rem clamp(2rem, 5vw, 4.5rem);
+  flex-direction: column;
+  gap: 2.75rem;
 }
 
-.shelf h3 {
-  margin-bottom: 1.1rem;
+.pocket {
+  padding: 0;
 }
 
-.shelf ul {
+/* Languages and Cloud take up the slack so both sides end level */
+.languages,
+.cloud {
+  flex: 1;
+}
+
+.pocket h3 {
+  padding: 1rem 1.5rem 0.8rem;
+  background: var(--tab);
+  color: #fff;
+}
+
+.languages { --tab: #2766ad; }
+.tools { --tab: var(--ink); }
+.frameworks { --tab: var(--berry); }
+.cloud { --tab: var(--grape); }
+
+.slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1rem;
+  padding: 1.5rem;
+}
+
+.slots li {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .cartridge {
-  width: 7.75rem;
-  padding: 1.5rem 0.7rem 1.5rem;
-  border-radius: 0.4rem 0.4rem 0.6rem 0.6rem;
+  flex: none;
+  width: 4rem;
+  padding: 0.7rem 0.4rem 0.5rem;
+  border-radius: 0.2rem 0.2rem 0.35rem 0.35rem;
   background:
-    conic-gradient(from -45deg at 50% 100%, #62607a 90deg, transparent 0) 50% calc(100% - 0.45rem) / 1rem 0.5rem no-repeat,
-    repeating-linear-gradient(#62607a 0 2px, transparent 2px 5px) 50% 0.45rem / calc(100% - 1.4rem) 12px no-repeat,
+    repeating-linear-gradient(#62607a 0 2px, transparent 2px 4px) 50% 0.2rem / calc(100% - 1.1rem) 6px no-repeat,
     #918fa4;
-  clip-path: polygon(0 0, calc(100% - 0.55rem) 0, calc(100% - 0.55rem) 0.8rem, 100% 0.8rem, 100% 100%, 0 100%);
-}
-
-.cartridge div {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 0.6rem;
-  aspect-ratio: 1;
-  border-radius: 0.3rem;
-  background: var(--c);
-  color: var(--on);
+  clip-path: polygon(0 0, calc(100% - 0.35rem) 0, calc(100% - 0.35rem) 0.45rem, 100% 0.45rem, 100% 100%, 0 100%);
 }
 
 .cartridge svg {
-  width: 2.75rem;
-  height: 2.75rem;
-  fill: currentColor;
-}
-
-.cartridge span {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.1;
-  text-align: center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .cartridge {
-    transition: transform 0.15s ease-out;
-  }
-
-  .cartridge:hover {
-    transform: translateY(-0.5rem);
-  }
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  border-radius: 0.15rem;
+  background: var(--c);
+  fill: var(--on);
 }
 
 /* Education */
@@ -809,6 +819,22 @@ footer .wrap {
   transform: skewY(-22deg);
 }
 
+/* One column, back in reading order */
+@media (max-width: 62rem) {
+  .bag {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .tools {
+    order: 1;
+  }
+}
+
 @media (max-width: 44rem) {
   :root {
     --px: 3px;
@@ -857,12 +883,18 @@ footer .wrap {
     gap: 0 1.1rem;
   }
 
-  .shelf ul {
-    gap: 0.75rem;
+  .slots {
+    gap: 0.9rem 0.6rem;
+    padding: 1.1rem;
+  }
+
+  .slots li {
+    gap: 0.7rem;
+    font-size: 1.0625rem;
   }
 
   .cartridge {
-    width: 6.5rem;
+    width: 3.25rem;
   }
 
   .space .moon {
@@ -877,5 +909,22 @@ footer .wrap {
 
   .speaker {
     display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  .slots li {
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .cartridge {
+    width: 2.75rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .slots {
+    grid-template-columns: 1fr;
   }
 }
