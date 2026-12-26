@@ -13,7 +13,7 @@
     <link rel="preload" href="fonts/cabin-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
-    <noscript><style>.screen, .controls { display: none; }</style></noscript>
+    <noscript><style>.stage, .controls { display: none; }</style></noscript>
     <script defer src="chip8.js"></script>
   </head>
   <body>
@@ -31,12 +31,16 @@
         </nav>
       </div>
       <div class="wrap">
-        <canvas id="screen" class="screen" width="1280" height="640" tabindex="0" role="application" aria-label="Breakout game. The bricks spell Justin Wong. Left and right arrows move the paddle, space serves the ball."></canvas>
+        <div class="stage">
+          <canvas id="screen" class="screen" width="1280" height="640" tabindex="0" role="application" aria-label="Breakout game. The bricks spell Justin Wong. Left and right arrows move the paddle, space serves the ball."></canvas>
+        </div>
         <div class="controls">
           <p>
             This is a CHIP-8 program running in your browser.
-            <span class="how-pointer">Steer with your mouse or the arrow keys.</span>
-            <span class="how-touch">Drag across the screen to steer.</span>
+            <span class="how">
+              <span class="how-pointer">Steer with your mouse or the arrow keys.</span>
+              <span class="how-touch">Drag across the screen to steer.</span>
+            </span>
           </p>
           <div class="buttons">
             <button id="play" type="button">Play</button>
@@ -263,11 +267,7 @@
             <h3>University of Rochester</h3>
             <p>BS in Computer Science</p>
             <p class="when">August 2022 to May 2026, Rochester, NY</p>
-            <div class="gpa">
-              <span>GPA</span>
-              <div class="bar" aria-hidden="true"></div>
-              <span>3.96/4.00</span>
-            </div>
+            <p><strong>GPA 3.96/4.00</strong></p>
             <h4>Coursework</h4>
             <ul class="courses">
               <li>Data Structures and Algorithms</li>
@@ -297,48 +297,48 @@
       <section id="skills">
         <div class="wrap">
         <h2>Skills</h2>
-        <div class="bag">
+        <div class="skill-grid">
           <div class="side">
-            <div class="pocket window languages">
+            <div class="group window languages">
               <h3>Languages</h3>
-              <ul class="slots">
-                <li><span class="cartridge" style="--c: #3776AB; --on: #fff"><svg aria-hidden="true"><use href="#i-python" /></svg></span>Python</li>
-                <li><span class="cartridge" style="--c: #00ADD8; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-go" /></svg></span>Go</li>
-                <li><span class="cartridge" style="--c: #1f7a1f; --on: #fff"><svg aria-hidden="true"><use href="#i-csharp" /></svg></span>C#</li>
-                <li><span class="cartridge" style="--c: #3178C6; --on: #fff"><svg aria-hidden="true"><use href="#i-typescript" /></svg></span>TypeScript</li>
-                <li><span class="cartridge" style="--c: #F7DF1E; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-javascript" /></svg></span>JavaScript</li>
-                <li><span class="cartridge" style="--c: #005C84; --on: #fff"><svg aria-hidden="true"><use href="#i-postgresql" /></svg></span>SQL</li>
-                <li><span class="cartridge" style="--c: #C9401B; --on: #fff"><svg aria-hidden="true"><use href="#i-html5" /></svg></span>HTML</li>
-                <li><span class="cartridge" style="--c: #1572B6; --on: #fff"><svg aria-hidden="true"><use href="#i-css3" /></svg></span>CSS</li>
+              <ul class="skills">
+                <li><span class="icon" style="--c: #3776AB; --on: #fff"><svg aria-hidden="true"><use href="#i-python" /></svg></span>Python</li>
+                <li><span class="icon" style="--c: #00ADD8; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-go" /></svg></span>Go</li>
+                <li><span class="icon" style="--c: #1f7a1f; --on: #fff"><svg aria-hidden="true"><use href="#i-csharp" /></svg></span>C#</li>
+                <li><span class="icon" style="--c: #3178C6; --on: #fff"><svg aria-hidden="true"><use href="#i-typescript" /></svg></span>TypeScript</li>
+                <li><span class="icon" style="--c: #F7DF1E; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-javascript" /></svg></span>JavaScript</li>
+                <li><span class="icon" style="--c: #005C84; --on: #fff"><svg aria-hidden="true"><use href="#i-postgresql" /></svg></span>SQL</li>
+                <li><span class="icon" style="--c: #C9401B; --on: #fff"><svg aria-hidden="true"><use href="#i-html5" /></svg></span>HTML</li>
+                <li><span class="icon" style="--c: #1572B6; --on: #fff"><svg aria-hidden="true"><use href="#i-css3" /></svg></span>CSS</li>
               </ul>
             </div>
-            <div class="pocket window tools">
+            <div class="group window tools">
               <h3>Tools</h3>
-              <ul class="slots">
-                <li><span class="cartridge" style="--c: #C93A1F; --on: #fff"><svg aria-hidden="true"><use href="#i-git" /></svg></span>Git</li>
-                <li><span class="cartridge" style="--c: #F46800; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-grafana" /></svg></span>Grafana</li>
+              <ul class="skills">
+                <li><span class="icon" style="--c: #C93A1F; --on: #fff"><svg aria-hidden="true"><use href="#i-git" /></svg></span>Git</li>
+                <li><span class="icon" style="--c: #F46800; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-grafana" /></svg></span>Grafana</li>
               </ul>
             </div>
           </div>
           <div class="side">
-            <div class="pocket window frameworks">
+            <div class="group window frameworks">
               <h3>Frameworks</h3>
-              <ul class="slots">
-                <li><span class="cartridge" style="--c: #512BD4; --on: #fff"><svg aria-hidden="true"><use href="#i-dotnet" /></svg></span>.NET</li>
-                <li><span class="cartridge" style="--c: #005571; --on: #fff"><svg aria-hidden="true"><use href="#i-fastapi" /></svg></span>FastAPI</li>
-                <li><span class="cartridge" style="--c: #DD0031; --on: #fff"><svg aria-hidden="true"><use href="#i-angular" /></svg></span>Angular</li>
-                <li><span class="cartridge" style="--c: #20232A; --on: #61DAFB"><svg aria-hidden="true"><use href="#i-react" /></svg></span>React</li>
+              <ul class="skills">
+                <li><span class="icon" style="--c: #512BD4; --on: #fff"><svg aria-hidden="true"><use href="#i-dotnet" /></svg></span>.NET</li>
+                <li><span class="icon" style="--c: #005571; --on: #fff"><svg aria-hidden="true"><use href="#i-fastapi" /></svg></span>FastAPI</li>
+                <li><span class="icon" style="--c: #DD0031; --on: #fff"><svg aria-hidden="true"><use href="#i-angular" /></svg></span>Angular</li>
+                <li><span class="icon" style="--c: #20232A; --on: #61DAFB"><svg aria-hidden="true"><use href="#i-react" /></svg></span>React</li>
               </ul>
             </div>
-            <div class="pocket window cloud">
+            <div class="group window cloud">
               <h3>Cloud and DevOps</h3>
-              <ul class="slots">
-                <li><span class="cartridge" style="--c: #FF9900; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-amazonaws" /></svg></span>AWS</li>
-                <li><span class="cartridge" style="--c: #0078D4; --on: #fff"><svg aria-hidden="true"><use href="#i-azure" /></svg></span>Azure</li>
-                <li><span class="cartridge" style="--c: #7B42BC; --on: #fff"><svg aria-hidden="true"><use href="#i-terraform" /></svg></span>Terraform</li>
-                <li><span class="cartridge" style="--c: #326CE5; --on: #fff"><svg aria-hidden="true"><use href="#i-kubernetes" /></svg></span>Kubernetes</li>
-                <li><span class="cartridge" style="--c: #1a74c4; --on: #fff"><svg aria-hidden="true"><use href="#i-docker" /></svg></span>Docker</li>
-                <li><span class="cartridge" style="--c: #330F63; --on: #fff"><svg aria-hidden="true"><use href="#i-gitlab" /></svg></span>GitLab CI/CD</li>
+              <ul class="skills">
+                <li><span class="icon" style="--c: #FF9900; --on: #1a1a1a"><svg aria-hidden="true"><use href="#i-amazonaws" /></svg></span>AWS</li>
+                <li><span class="icon" style="--c: #0078D4; --on: #fff"><svg aria-hidden="true"><use href="#i-azure" /></svg></span>Azure</li>
+                <li><span class="icon" style="--c: #7B42BC; --on: #fff"><svg aria-hidden="true"><use href="#i-terraform" /></svg></span>Terraform</li>
+                <li><span class="icon" style="--c: #326CE5; --on: #fff"><svg aria-hidden="true"><use href="#i-kubernetes" /></svg></span>Kubernetes</li>
+                <li><span class="icon" style="--c: #1a74c4; --on: #fff"><svg aria-hidden="true"><use href="#i-docker" /></svg></span>Docker</li>
+                <li><span class="icon" style="--c: #330F63; --on: #fff"><svg aria-hidden="true"><use href="#i-gitlab" /></svg></span>GitLab CI/CD</li>
               </ul>
             </div>
           </div>
@@ -353,11 +353,10 @@
           <h2>Get in touch</h2>
           <p>Have a role or a project in mind? Write to me at <a href="mailto:sjustin.wong347@gmail.com">sjustin.wong347@gmail.com</a>.</p>
         </div>
-        <div class="ab">
-          <a href="https://www.linkedin.com/in/justin-wong-w23/">LinkedIn</a>
-          <a href="mailto:sjustin.wong347@gmail.com">Email</a>
-        </div>
-        <div class="speaker" aria-hidden="true"></div>
+        <ul class="menu">
+          <li><a href="mailto:sjustin.wong347@gmail.com">Email me</a></li>
+          <li><a href="https://www.linkedin.com/in/justin-wong-w23/">LinkedIn</a></li>
+        </ul>
       </div>
     </footer>
     <svg width="0" height="0" class="sprite" aria-hidden="true">

@@ -353,6 +353,7 @@ function start() {
   }
 
   function serve() {
+    canvas.closest(".lcd").classList.add("playing");
     if (!booting && !machine.inPlay) serveFrames = 3;
   }
 
