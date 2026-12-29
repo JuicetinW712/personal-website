@@ -488,6 +488,7 @@ button[hidden] {
 .window > ul:not([class]),
 .entry > ul {
   max-width: 100ch;
+  text-wrap: pretty;
   padding-left: 1.25em;
   list-style: square;
 }
